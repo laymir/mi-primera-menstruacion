@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía educativa: Mi Primera Menstruación</title>
+<style>
+    :root {
+        --purple: #6D4AFF;
+        --purple-dark: #4F2FE0;
+        --purple-soft: #EDE8FF;
+        --pink: #E879A0;
+        --pink-soft: #FDE8F0;
+        --cream: #FFFAF5;
+        --ink: #2B2140;
+        --body: #4B4459;
+        --line: #E7DDF6;
+        --green: #2F8F6B;
+        --green-soft: #E7F7EA;
+        --red: #B91C1C;
+        --red-soft: #FEF2F2;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { font-size: 11pt; }
+
+    body {
+        margin: 0;
+        font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+        color: var(--body);
+        line-height: 1.6;
+        background: #FFFFFF;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    h1, h2, h3, h4 { color: var(--ink); line-height: 1.2; margin: 0; }
+
+    p { margin: 0 0 10pt; }
+
+    ul, ol { margin: 0 0 10pt; padding-left: 18pt; }
+    li { margin-bottom: 5pt; }
+
+    strong { color: var(--ink); }
+
+    .page { page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+
+    /* ---------- Portada ---------- */
+    .cover {
+        position: relative;
+        min-height: 250mm;
+        padding: 26mm 18mm;
+        background: linear-gradient(150deg, #F7F3FF 0%, #FFFAF5 55%, #FDE8F0 100%);
+        border-radius: 6mm;
+        overflow: hidden;
+        page-break-after: always;
+    }
+    .cover::before,
+    .cover::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+    }
+    .cover::before { width: 90mm; height: 90mm; right: -28mm; top: -24mm; background: rgba(109,74,255,0.12); }
+    .cover::after { width: 70mm; height: 70mm; left: -24mm; bottom: -20mm; background: rgba(232,121,160,0.16); }
+
+    .cover-kicker {
+        display: inline-block;
+        font-size: 9pt;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--purple);
+        background: #FFFFFF;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5pt 12pt;
+        margin-bottom: 10mm;
+    }
+
+    .cover h1 {
+        font-size: 34pt;
+        letter-spacing: -0.5pt;
+        margin-bottom: 6mm;
+    }
+    .cover h1 span { color: var(--purple); }
+
+    .cover-sub {
+        font-size: 13pt;
+        max-width: 130mm;
+        margin-bottom: 12mm;
+    }
+
+    .cover-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm 8mm;
+        margin: 0 0 14mm;
+        padding: 0;
+        list-style: none;
+    }
+    .cover-list li {
+        background: rgba(255,255,255,0.85);
+        border: 1px solid var(--line);
+        border-radius: 4mm;
+        padding: 4mm 5mm;
+        font-size: 10pt;
+        font-weight: 600;
+        color: var(--ink);
+    }
+    .cover-list li::before { content: "✓"; color: var(--green); font-weight: 800; margin-right: 6pt; }
+
+    .cover-note {
+        position: absolute;
+        left: 18mm;
+        right: 18mm;
+        bottom: 18mm;
+        font-size: 9pt;
+        color: #6B6478;
+        border-top: 1px solid var(--line);
+        padding-top: 4mm;
+    }
+
+    /* ---------- Secciones ---------- */
+    .section { padding-top: 2mm; }
+
+    .kicker {
+        font-size: 8.5pt;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--purple);
+        margin-bottom: 2mm;
+    }
+
+    h2 {
+        font-size: 21pt;
+        margin-bottom: 3mm;
+        padding-bottom: 3mm;
+        border-bottom: 2px solid var(--purple-soft);
+    }
+
+    h3 { font-size: 13pt; margin: 6mm 0 2mm; }
+
+    .lead { font-size: 12pt; color: var(--ink); margin-bottom: 6mm; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+
+    .card {
+        background: #FFFFFF;
+        border: 1px solid var(--line);
+        border-radius: 4mm;
+        padding: 5mm;
+        page-break-inside: avoid;
+    }
+    .card h4 { font-size: 11pt; margin-bottom: 2mm; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+    .soft { background: var(--purple-soft); border-color: #DCD2FA; }
+    .pink { background: var(--pink-soft); border-color: #F6CDDC; }
+    .green { background: var(--green-soft); border-color: #BFE3C8; }
+    .red { background: var(--red-soft); border-color: #FECACA; }
+
+    .callout {
+        border-left: 4px solid var(--purple);
+        background: var(--purple-soft);
+        border-radius: 0 3mm 3mm 0;
+        padding: 4mm 5mm;
+        margin: 5mm 0;
+        page-break-inside: avoid;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .callout.warn { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.ok { border-left-color: var(--green); background: var(--green-soft); }
+
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li {
+        counter-increment: step;
+        position: relative;
+        padding-left: 12mm;
+        margin-bottom: 5mm;
+        page-break-inside: avoid;
+    }
+    .steps li::before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 8mm;
+        height: 8mm;
+        border-radius: 50%;
+        background: var(--purple);
+        color: #FFFFFF;
+        font-size: 9pt;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .checks { list-style: none; padding: 0; }
+    .checks li { padding-left: 7mm; position: relative; }
+    .checks li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--green);
+        font-weight: 800;
+    }
+
+    .alerts { list-style: none; padding: 0; }
+    .alerts li { padding-left: 7mm; position: relative; }
+    .alerts li::before {
+        content: "!";
+        position: absolute;
+        left: 0;
+        top: 1pt;
+        width: 4.5mm;
+        height: 4.5mm;
+        border-radius: 50%;
+        background: var(--red);
+        color: #FFFFFF;
+        font-size: 8pt;
+        font-weight: 800;
+        text-align: center;
+        line-height: 4.5mm;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.5pt;
+        margin: 4mm 0;
+        page-break-inside: avoid;
+    }
+    th, td {
+        text-align: left;
+        vertical-align: top;
+        padding: 3mm 3.5mm;
+        border-bottom: 1px solid var(--line);
+    }
+    th { background: var(--purple-soft); color: var(--ink); font-size: 9pt; }
+    tr:nth-child(even) td { background: #FCFAFF; }
+
+    .myth {
+        border: 1px solid var(--line);
+        border-radius: 3mm;
+        padding: 4mm 5mm;
+        margin-bottom: 4mm;
+        page-break-inside: avoid;
+    }
+    .myth .tag {
+        display: inline-block;
+        font-size: 8pt;
+        font-weight: 800;
+        letter-spacing: 1px;
+        padding: 2pt 7pt;
+        border-radius: 999px;
+        margin-right: 4pt;
+    }
+    .myth .tag.false { background: var(--pink-soft); color: #A83262; }
+    .myth .tag.true { background: var(--green-soft); color: var(--green); }
+    .myth p { margin: 2mm 0 0; }
+
+    .faq-item {
+        border-bottom: 1px solid var(--line);
+        padding: 3.5mm 0;
+        page-break-inside: avoid;
+    }
+    .faq-item h4 { font-size: 10.5pt; margin-bottom: 1.5mm; }
+    .faq-item p { margin: 0; }
+
+    .footer-note {
+        margin-top: 8mm;
+        padding-top: 4mm;
+        border-top: 1px solid var(--line);
+        font-size: 8.5pt;
+        color: #6B6478;
+    }
+
+    .two-col { column-count: 2; column-gap: 8mm; }
+    .avoid-break { page-break-inside: avoid; }
+
+    @media print {
+        a { color: var(--purple); text-decoration: none; }
+        .no-print { display: none; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<div class="cover">
+    <div class="cover-kicker">Guía educativa</div>
+    <h1>Mi Primera<br><span>Menstruación</span></h1>
+    <p class="cover-sub">Información clara y basada en evidencia para entender, prepararte y vivir tu primera menstruación con confianza y sin miedo.</p>
+
+    <ul class="cover-list">
+        <li>Qué es y por qué ocurre</li>
+        <li>Cuándo puede llegar</li>
+        <li>Qué hacer cuando llegue</li>
+        <li>Higiene y cuidados</li>
+        <li>Productos menstruales</li>
+        <li>Mitos y realidades</li>
+        <li>Cuándo pedir ayuda</li>
+        <li>Preguntas frecuentes</li>
+    </ul>
+
+    <p class="cover-note">
+        Material con finalidad educativa para adolescentes, familias y docentes. No sustituye la valoración de un profesional de salud.
+        <br>Edición 2026 · Mi Primera Menstruación
+    </p>
+</div>
+
+<!-- ================= 1. QUÉ ES ================= -->
+<section class="section page">
+    <div class="kicker">01 · Educación</div>
+    <h2>¿Qué es la primera menstruación?</h2>
+    <p class="lead">La menstruación es un proceso corporal natural que forma parte del desarrollo y la pubertad. Entenderla es el primer paso para vivirla con calma.</p>
+
+    <div class="grid-2">
+        <div class="card soft">
+            <h4>¿Qué ocurre?</h4>
+            <p>El útero libera su recubrimiento interno (endometrio) aproximadamente una vez al mes. Ese es el sangrado menstrual.</p>
+        </div>
+        <div class="card pink">
+            <h4>La menarquia</h4>
+            <p>Es el nombre médico de la <strong>primera menstruación</strong>. Es una señal de que el sistema reproductivo está madurando.</p>
+        </div>
+        <div class="card">
+            <h4>Un proceso cíclico</h4>
+            <p>El ciclo menstrual promedio dura alrededor de 28 días, aunque puede variar. Al principio es frecuente que sea irregular.</p>
+        </div>
+        <div class="card">
+            <h4>Hormonas en acción</h4>
+            <p>El estrógeno y la progesterona regulan el ciclo y son responsables de muchos cambios de la pubertad.</p>
+        </div>
+    </div>
+
+    <div class="callout ok">
+        <p><strong>No es una enfermedad.</strong> Menstruar es parte del funcionamiento sano del cuerpo. Millones de personas menstrúan cada día en el mundo.</p>
+    </div>
+
+    <h3>¿Qué es normal al empezar?</h3>
+    <ul class="checks">
+        <li>Que el primer sangrado sea leve o abundante.</li>
+        <li>Que el color varíe entre rojo brillante, café oscuro o casi negro.</li>
+        <li>Que los primeros ciclos sean irregulares.</li>
+        <li>Sentir cólicos leves, cansancio o cambios de ánimo.</li>
+    </ul>
+</section>
+
+<!-- ================= 2. CUÁNDO ================= -->
+<section class="section page">
+    <div class="kicker">02 · Desarrollo</div>
+    <h2>¿Cuándo puede llegar?</h2>
+    <p class="lead">No existe una fecha exacta. Cada cuerpo tiene su propio ritmo de desarrollo.</p>
+
+    <div class="grid-3">
+        <div class="card">
+            <h4>8–10 años</h4>
+            <p>Inicio de los primeros cambios de pubertad: crecimiento de senos y vello corporal.</p>
+        </div>
+        <div class="card soft">
+            <h4>9–16 años</h4>
+            <p><strong>Rango más frecuente</strong> de la primera menstruación según datos clínicos.</p>
+        </div>
+        <div class="card">
+            <h4>17 años o más</h4>
+            <p>Algunos cuerpos se desarrollan más tarde. Si hay dudas, conviene consultar con un profesional.</p>
+        </div>
+    </div>
+
+    <h3>Señales que pueden indicar que se acerca</h3>
+    <div class="grid-2">
+        <div class="card">
+            <ul class="checks" style="margin-bottom:0">
+                <li>Desarrollo del pecho</li>
+                <li>Vello corporal</li>
+                <li>Crecimiento en estatura</li>
+            </ul>
+        </div>
+        <div class="card">
+            <ul class="checks" style="margin-bottom:0">
+                <li>Flujo vaginal claro</li>
+                <li>Cambios emocionales</li>
+                <li>Cambios en las caderas</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="callout">
+        <p>Si a los <strong>15 años</strong> no ha llegado la menstruación ni han aparecido cambios de pubertad, o si a los <strong>17 años</strong> no ha llegado aunque sí haya desarrollo, es recomendable una consulta médica.</p>
+    </div>
+</section>
+
+<!-- ================= 3. QUÉ HACER ================= -->
+<section class="section page">
+    <div class="kicker">03 · Pasos a seguir</div>
+    <h2>¿Qué hacer cuando llegue?</h2>
+    <p class="lead">Estar informada reduce el miedo. Estos son los pasos que puedes seguir.</p>
+
+    <ol class="steps">
+        <li>
+            <h4>Mantén la calma</h4>
+            <p>No es una emergencia. Es completamente normal. Respira y recuerda que tu cuerpo está haciendo exactamente lo que debe.</p>
+        </li>
+        <li>
+            <h4>Busca un producto menstrual</h4>
+            <p>Una toalla, un tampón o una tela limpia de forma temporal. En la escuela, pide ayuda en la enfermería; en casa, revisa el baño.</p>
+        </li>
+        <li>
+            <h4>Pide ayuda</h4>
+            <p>Una madre, abuela, tía, enfermera escolar o cualquier adulto de confianza. No tienes que enfrentarlo sola.</p>
+        </li>
+        <li>
+            <h4>Sin vergüenza</h4>
+            <p>Menstruar es un proceso natural. No tienes nada de qué avergonzarte.</p>
+        </li>
+    </ol>
+
+    <div class="card soft avoid-break">
+        <h4>Prepara un pequeño kit de emergencia</h4>
+        <p>Guarda en tu mochila:</p>
+        <ul class="checks" style="margin-bottom:0">
+            <li>Una toalla sanitaria o tampón</li>
+            <li>Un calzón extra</li>
+            <li>Toallitas de higiene</li>
+            <li>Un analgésico suave, si tu médico lo ha indicado</li>
+        </ul>
+    </div>
+
+    <div class="callout">
+        <p>Estar preparada reduce el estrés considerablemente. Tener los productos a mano evita situaciones incómodas.</p>
+    </div>
+</section>
+
+<!-- ================= 4. CUIDADOS ================= -->
+<section class="section page">
+    <div class="kicker">04 · Higiene menstrual</div>
+    <h2>Cuida tu cuerpo</h2>
+    <p class="lead">Una buena higiene menstrual es parte fundamental del bienestar. Estos son los puntos más importantes.</p>
+
+    <ul class="checks">
+        <li><strong>Lávate las manos</strong> siempre antes y después de cambiar el producto menstrual.</li>
+        <li><strong>Higiene con agua y jabón neutro</strong> en la zona genital. No son necesarias las duchas vaginales internas.</li>
+        <li><strong>Cambia el producto cada 4–8 horas</strong>, o antes si es necesario. Evita dejarlo más tiempo del recomendado.</li>
+        <li><strong>Sin perfumes ni desodorantes</strong> en la zona genital: pueden alterar el pH natural e irritar la piel.</li>
+        <li><strong>Acceso a privacidad</strong>: tienes derecho a un espacio adecuado para cambiarte en la escuela y en casa.</li>
+    </ul>
+
+    <div class="grid-2">
+        <div class="card green">
+            <h4>El baño diario</h4>
+            <p>Bañarse durante la menstruación no solo está permitido, es recomendable. El aseo diario forma parte de la higiene menstrual.</p>
+        </div>
+        <div class="card pink">
+            <h4>Ropa y comodidad</h4>
+            <p>Usa ropa cómoda y respiraderos adecuados. Si la zona se irrita, consulta con un profesional de salud.</p>
+        </div>
+    </div>
+
+    <div class="callout warn">
+        <p><strong>Evita el síndrome de shock tóxico:</strong> si usas tampones, cámbialos con frecuencia y alterna con toallas. Retira siempre el último tampón del ciclo.</p>
+    </div>
+</section>
+
+<!-- ================= 5. PRODUCTOS ================= -->
+<section class="section page">
+    <div class="kicker">05 · Opciones disponibles</div>
+    <h2>Productos menstruales</h2>
+    <p class="lead">No existe una opción “correcta” para todas. Conoce las alternativas y elige la que mejor se adapte a tu cuerpo y estilo de vida.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cómo funciona</th>
+                <th>Ventajas</th>
+                <th>Ten en cuenta</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Toalla desechable</strong></td>
+                <td>Se coloca en el calzón y absorbe el flujo.</td>
+                <td>Fácil de usar y de encontrar.</td>
+                <td>Genera residuos; cámbiala con frecuencia.</td>
+            </tr>
+            <tr>
+                <td><strong>Toalla reutilizable</strong></td>
+                <td>Similar a la desechable, pero se lava y reutiliza.</td>
+                <td>Ecológica y económica a largo plazo.</td>
+                <td>Requiere lavado y secado adecuados.</td>
+            </tr>
+            <tr>
+                <td><strong>Calzón menstrual</strong></td>
+                <td>Ropa interior con capas absorbentes integradas.</td>
+                <td>Cómodo, discreto y reutilizable.</td>
+                <td>Necesita lavado; puede requerir cambio en días de flujo abundante.</td>
+            </tr>
+            <tr>
+                <td><strong>Copa menstrual</strong></td>
+                <td>Dispositivo de silicona médica que se inserta en la vagina.</td>
+                <td>Sostenible y de larga duración.</td>
+                <td>Requiere práctica y una buena higiene.</td>
+            </tr>
+            <tr>
+                <td><strong>Tampón</strong></td>
+                <td>Se inserta en la vagina para absorber el flujo.</td>
+                <td>Permite mayor libertad de movimiento.</td>
+                <td>Cámbialo cada 4–8 horas; riesgo de shock tóxico si se deja demasiado tiempo.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout">
+        <p>Ninguna opción es universalmente mejor. Puedes explorar distintas alternativas hasta encontrar la que más te convenga. Ante cualquier duda, consulta con un profesional de salud.</p>
+    </div>
+</section>
+
+<!-- ================= 6. NORMAL / ALARMA ================= -->
+<section class="section page">
+    <div class="kicker">06 · Tu experiencia</div>
+    <h2>¿Qué puede ser normal?</h2>
+    <p class="lead">Cada persona tiene una experiencia diferente. Esto es completamente válido y esperado.</p>
+
+    <div class="grid-3">
+        <div class="card"><h4>Color del sangrado</h4><p>Rojo brillante, café oscuro o casi negro pueden ser normales según el momento del ciclo.</p></div>
+        <div class="card"><h4>Ciclos irregulares</h4><p>Los primeros años el ciclo puede ser irregular. El cuerpo necesita tiempo para regularse.</p></div>
+        <div class="card"><h4>Cólicos leves</h4><p>Molestia leve en la parte baja del abdomen es común. Si es intensa o impide actividades, busca ayuda.</p></div>
+        <div class="card"><h4>Cansancio</h4><p>Sentirte algo más cansada durante la menstruación puede ocurrir. El descanso es parte del cuidado.</p></div>
+        <div class="card"><h4>Hinchazón</h4><p>El abdomen puede sentirse más pesado o hinchado antes o durante la menstruación.</p></div>
+        <div class="card"><h4>Cambios emocionales</h4><p>Los cambios de ánimo relacionados con el ciclo hormonal son comunes. Escucha cómo te sientes.</p></div>
+    </div>
+
+    <h3>¿Cuándo es importante pedir ayuda?</h3>
+    <div class="card red avoid-break">
+        <ul class="alerts" style="margin-bottom:0">
+            <li>Dolor muy intenso que no cede o impide actividades normales.</li>
+            <li>Sangrado muy abundante que requiere cambiar el producto cada hora.</li>
+            <li>Ausencia prolongada de la menstruación después de haber iniciado los ciclos.</li>
+            <li>Fiebre, malestar general intenso o desmayos durante la menstruación.</li>
+            <li>Síntomas que afectan el sueño, la escuela o las actividades cotidianas.</li>
+            <li>Cualquier preocupación que genere miedo o ansiedad significativa.</li>
+        </ul>
+    </div>
+
+    <div class="callout warn">
+        <p><strong>No tienes que aguantar dolor severo.</strong> Si el dolor impide tus actividades normales, busca valoración médica.</p>
+    </div>
+</section>
+
+<!-- ================= 7. MITOS ================= -->
+<section class="section page">
+    <div class="kicker">07 · Desmitificando</div>
+    <h2>Mitos y realidades</h2>
+    <p class="lead">Existen muchas ideas equivocadas sobre la menstruación. Vamos a desmentirlas con información basada en evidencia.</p>
+
+    <div class="myth">
+        <span class="tag false">MITO</span><strong>“La menstruación es sucia.”</strong>
+        <p><span class="tag true">REALIDAD</span>Es un proceso corporal natural. El sangrado menstrual es parte del funcionamiento sano del organismo.</p>
+    </div>
+    <div class="myth">
+        <span class="tag false">MITO</span><strong>“No puedes hacer deporte cuando menstruas.”</strong>
+        <p><span class="tag true">REALIDAD</span>El movimiento puede incluso reducir los cólicos. Escucha tu cuerpo, pero no es necesario detenerte.</p>
+    </div>
+    <div class="myth">
+        <span class="tag false">MITO</span><strong>“Todos los ciclos duran exactamente 28 días.”</strong>
+        <p><span class="tag true">REALIDAD</span>Los ciclos pueden variar entre 21 y 45 días, especialmente durante los primeros años. La irregularidad inicial es normal.</p>
+    </div>
+    <div class="myth">
+        <span class="tag false">MITO</span><strong>“La menstruación disminuye tu capacidad de estudiar.”</strong>
+        <p><span class="tag true">REALIDAD</span>Menstruar no afecta la inteligencia ni las capacidades cognitivas. Puedes estudiar y aprender normalmente.</p>
+    </div>
+    <div class="myth">
+        <span class="tag false">MITO</span><strong>“No puedes bañarte durante la menstruación.”</strong>
+        <p><span class="tag true">REALIDAD</span>Bañarse no solo está permitido, es recomendable. El aseo diario es parte esencial de la higiene menstrual.</p>
+    </div>
+    <div class="myth">
+        <span class="tag false">MITO</span><strong>“La menstruación debe mantenerse en secreto.”</strong>
+        <p><span class="tag true">REALIDAD</span>Hablar de ella de forma natural elimina el estigma. Todas las personas deben poder acceder a información y pedir ayuda sin vergüenza.</p>
+    </div>
+</section>
+
+<!-- ================= 8. FAQ + CIERRE ================= -->
+<section class="section">
+    <div class="kicker">08 · Preguntas frecuentes</div>
+    <h2>Respuestas claras a tus dudas</h2>
+
+    <div class="faq-item">
+        <h4>¿Qué es la menarquia?</h4>
+        <p>Es el nombre médico de la primera menstruación. Es una señal de que el sistema reproductivo está madurando y de que el cuerpo ha entrado en la pubertad.</p>
+    </div>
+    <div class="faq-item">
+        <h4>¿Cuándo puede llegar la primera menstruación?</h4>
+        <p>Generalmente entre los 9 y los 16 años, aunque puede variar. No existe una edad exacta igual para todos los cuerpos.</p>
+    </div>
+    <div class="faq-item">
+        <h4>¿Es normal que el ciclo sea irregular?</h4>
+        <p>Sí, especialmente durante los primeros años. El cuerpo necesita tiempo para regularizar el ciclo. Pueden pasar meses entre una menstruación y la siguiente al principio.</p>
+    </div>
+    <div class="faq-item">
+        <h4>¿Puedo ir a la escuela cuando estoy menstruando?</h4>
+        <p>Sí. Menstruar no impide ir a la escuela. Si tienes molestias fuertes que lo dificultan, habla con un adulto de confianza.</p>
+    </div>
+    <div class="faq-item">
+        <h4>¿Puedo hacer deporte?</h4>
+        <p>Sí. No es necesario dejar de hacer actividad física. El movimiento puede incluso ayudar con los cólicos. Escucha tu cuerpo y descansa si lo necesitas.</p>
+    </div>
+    <div class="faq-item">
+        <h4>¿Puedo bañarme durante la menstruación?</h4>
+        <p>Sí, absolutamente. El baño diario es recomendable. Usa agua y jabón neutro en la zona genital.</p>
+    </div>
+    <div class="faq-item">
+        <h4>¿Qué hago si me mancho en la escuela?</h4>
+        <p>Ve al baño, coloca una toalla o papel de forma provisional y pide ayuda a la enfermera o a un adulto de confianza. Es algo que puede pasarle a cualquiera.</p>
+    </div>
+    <div class="faq-item">
+        <h4>¿Qué hago si tengo mucho dolor?</h4>
+        <p>Aplica calor en la zona, descansa y mantente hidratada. Si el dolor es muy intenso, no cede o te impide hacer tus actividades, consulta con un adulto y busca atención médica.</p>
+    </div>
+    <div class="faq-item">
+        <h4>¿A quién puedo pedir ayuda?</h4>
+        <p>A cualquier adulto de confianza: mamá, abuela, tía, enfermera escolar, maestra o profesional de salud. Buscar apoyo es siempre la decisión correcta.</p>
+    </div>
+
+    <div class="callout ok" style="margin-top:8mm">
+        <p><strong>No estás sola.</strong> Hablar con una persona adulta de confianza y consultar con un profesional de salud también es parte del cuidado.</p>
+    </div>
+
+    <p class="footer-note">
+        <strong>Mi Primera Menstruación</strong> · Guía educativa 2026.<br>
+        Este material tiene finalidad educativa y no sustituye la valoración de un profesional de salud. Ante cualquier duda clínica, consulta con un médico.<br>
+        Fuentes de referencia: información educativa de organismos de salud pública y guías de salud adolescente.
+    </p>
+</section>
+
+</body>
+</html>

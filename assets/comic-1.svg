@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-labelledby="t1 d1">
+    <title id="t1">¿Qué me está pasando? — página 1 del cómic</title>
+    <desc id="d1">La primera menstruación puede llegar sin avisar.</desc>
+    <rect width="900" height="1200" fill="#FFFAF5"/>
+    <circle cx="838" cy="86" r="128" fill="#F5F3FF"/>
+    <circle cx="62" cy="1128" r="110" fill="#FDE8F0"/>
+    <circle cx="820" cy="1100" r="58" fill="#EDE8FF"/>
+
+    <text x="450" y="66" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#6D4AFF" text-anchor="middle" letter-spacing="3">CÓMIC EDUCATIVO</text>
+    <text x="450" y="122" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="44" font-weight="800" fill="#2B2140" text-anchor="middle">¿Qué me está pasando?</text>
+    <text x="450" y="160" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="400" fill="#5B5568" text-anchor="middle">La primera menstruación puede llegar sin avisar.</text>
+
+    <rect x="56" y="200" width="788" height="540" rx="36" fill="#FFFFFF" stroke="#E7DDF6" stroke-width="2"/>
+    <clipPath id="clip1"><rect x="56" y="200" width="788" height="540" rx="36"/></clipPath>
+    <g clip-path="url(#clip1)">
+    <rect x="56" y="200" width="788" height="540" fill="#FBF7FF"/>
+    <rect x="56" y="612" width="788" height="128" fill="#F0E8FF"/>
+    <circle cx="784" cy="286" r="42" fill="#FFE7A8"/>
+    <rect x="660" y="250" width="150" height="160" rx="14" fill="#DFF3FF" stroke="#C5B8FF" stroke-width="4"/>
+    <path d="M735 250v160M660 330h150" stroke="#C5B8FF" stroke-width="4"/>
+    <rect x="84" y="474" width="238" height="140" rx="18" fill="#FDE8F0" stroke="#F3C6D8" stroke-width="3"/>
+    <rect x="102" y="492" width="76" height="44" rx="14" fill="#FFFFFF"/>
+    <path d="M84 560h238" stroke="#F3C6D8" stroke-width="3"/>
+    <path d="M470 402c-10-14-30-6-30 10 0 14 30 30 30 30s30-16 30-30c0-16-20-24-30-10z" fill="#E879A0" opacity="0.9"/>
+    <g transform="translate(350,552) scale(1.06)">
+        <ellipse cx="0" cy="152" rx="52" ry="10" fill="rgba(43,33,64,0.10)"/>
+        <rect x="-20" y="72" width="17" height="72" rx="8.5" fill="#6D4AFF"/>
+        <rect x="3" y="72" width="17" height="72" rx="8.5" fill="#6D4AFF"/>
+        <ellipse cx="-12" cy="148" rx="16" ry="8" fill="#2B1B12"/>
+        <ellipse cx="12" cy="148" rx="16" ry="8" fill="#2B1B12"/>
+        <rect x="-7" y="-8" width="14" height="22" rx="7" fill="#C68642"/>
+        <path d="M-32 18 Q0 -2 32 18 L28 80 Q0 90 -28 80 Z" fill="#F2C14E"/>
+        
+        <path d="M-26 26 Q-54 34 -60 18" fill="none" stroke="#C68642" stroke-width="14" stroke-linecap="round"/>
+        <path d="M-26 26 Q-54 34 -60 18" fill="none" stroke="#C68642" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="-60" cy="16" r="7" fill="#C68642"/>
+        <circle cx="-60" cy="16" r="7" fill="#C68642"/>
+        <circle cx="-33" cy="-45" r="7" fill="#C68642"/>
+        <circle cx="33" cy="-45" r="7" fill="#C68642"/>
+        
+            <path d="M-38 -50 Q-44 -94 0 -94 Q44 -94 38 -50 L40 -18 Q30 -26 30 -55 Q0 -70 -30 -55 Q-30 -26 -40 -18 Z" fill="#3B2416"/>
+            <path d="M-34 -55 Q-30 -88 0 -88 Q30 -88 34 -55 Q22 -66 12 -62 Q0 -74 -12 -62 Q-22 -66 -34 -55 Z" fill="#3B2416"/>
+            <path d="M-34 -56 Q-44 -32 -37 -10" fill="none" stroke="#3B2416" stroke-width="10" stroke-linecap="round"/>
+            <path d="M34 -56 Q44 -32 37 -10" fill="none" stroke="#3B2416" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="0" cy="-45" r="34" fill="#C68642"/>
+        <path d="M-34 -55 Q-30 -88 0 -88 Q30 -88 34 -55 Q22 -66 12 -62 Q0 -74 -12 -62 Q-22 -66 -34 -55 Z" fill="#3B2416"/>
+        <circle cx="-11" cy="-48" r="3.4" fill="#2B1B12"/>
+        <circle cx="11" cy="-48" r="3.4" fill="#2B1B12"/>
+        <path d="M-17 -58 Q-11 -61 -6 -58" fill="none" stroke="#2B1B12" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M6 -58 Q11 -61 17 -58" fill="none" stroke="#2B1B12" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-26" rx="5" ry="7" fill="#8C4A3C"/>
+    </g>
+    <ellipse cx="366" cy="642" rx="10" ry="6" fill="#C0392B" opacity="0.85"/>
+    <g transform="translate(578,532) scale(1.2)">
+        <ellipse cx="0" cy="152" rx="52" ry="10" fill="rgba(43,33,64,0.10)"/>
+        <rect x="-20" y="72" width="17" height="72" rx="8.5" fill="#3B2A4A"/>
+        <rect x="3" y="72" width="17" height="72" rx="8.5" fill="#3B2A4A"/>
+        <ellipse cx="-12" cy="148" rx="16" ry="8" fill="#2B1B12"/>
+        <ellipse cx="12" cy="148" rx="16" ry="8" fill="#2B1B12"/>
+        <rect x="-7" y="-8" width="14" height="22" rx="7" fill="#A9683F"/>
+        <path d="M-32 18 Q0 -2 32 18 L28 80 Q0 90 -28 80 Z" fill="#2A9D8F"/>
+        
+        <path d="M-26 26 Q-56 34 -72 46" fill="none" stroke="#A9683F" stroke-width="14" stroke-linecap="round"/>
+        <path d="M-26 26 Q-38 50 -36 74" fill="none" stroke="#A9683F" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="-72" cy="48" r="7" fill="#A9683F"/>
+        <circle cx="-36" cy="76" r="7" fill="#A9683F"/>
+        <circle cx="-33" cy="-45" r="7" fill="#A9683F"/>
+        <circle cx="33" cy="-45" r="7" fill="#A9683F"/>
+        
+            <circle cx="0" cy="-96" r="19" fill="#2B1B12"/>
+            <path d="M-38 -50 Q-44 -94 0 -94 Q44 -94 38 -50 L38 -28 Q30 -34 30 -56 Q0 -70 -30 -56 Q-30 -34 -38 -28 Z" fill="#2B1B12"/>
+            <path d="M-34 -55 Q-30 -88 0 -88 Q30 -88 34 -55 Q22 -66 12 -62 Q0 -74 -12 -62 Q-22 -66 -34 -55 Z" fill="#2B1B12"/>
+        <circle cx="0" cy="-45" r="34" fill="#A9683F"/>
+        <path d="M-34 -55 Q-30 -88 0 -88 Q30 -88 34 -55 Q22 -66 12 -62 Q0 -74 -12 -62 Q-22 -66 -34 -55 Z" fill="#2B1B12"/>
+        <circle cx="-11" cy="-48" r="3.4" fill="#2B1B12"/>
+        <circle cx="11" cy="-48" r="3.4" fill="#2B1B12"/>
+        <path d="M-17 -58 Q-11 -61 -6 -58" fill="none" stroke="#2B1B12" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M6 -58 Q11 -61 17 -58" fill="none" stroke="#2B1B12" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M-9 -27 Q0 -20 9 -27" fill="none" stroke="#2B1B12" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g><path d="M142 287 L124 309 L172 287 Z" fill="#FFFFFF" stroke="#E7DDF6" stroke-width="3" stroke-linejoin="round"/><rect x="96" y="226" width="300" height="63" rx="22" fill="#FFFFFF" stroke="#E7DDF6" stroke-width="3"/><text x="246" y="256" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="20" font-weight="600" fill="#2B2140" text-anchor="middle">¡Mamá, me salió sangre!</text></g>
+    <g><path d="M736 312 L784 334 L766 312 Z" fill="#FFFFFF" stroke="#E7DDF6" stroke-width="3" stroke-linejoin="round"/><rect x="470" y="226" width="342" height="88" rx="22" fill="#FFFFFF" stroke="#E7DDF6" stroke-width="3"/><text x="641" y="256" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="600" fill="#2B2140" text-anchor="middle">Es tu primera menstruación. Es</text><text x="641" y="282" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="600" fill="#2B2140" text-anchor="middle">normal, no te asustes.</text></g>
+</g>
+
+    <g>
+        <rect x="56" y="790" width="252" height="250" rx="24" fill="#FFFFFF" stroke="#E7DDF6" stroke-width="2"/>
+        <circle cx="182" cy="842" r="30" fill="#FDE8F0"/>
+        <g transform="translate(168.2,828.2) scale(1.15)" color="#E879A0"><path d="M12 21s-7-4.35-9.33-8.36C.8 8.9 2.6 5 6.2 5c2 0 3.4 1.1 4.3 2.3C11.4 6.1 12.8 5 14.8 5c3.6 0 5.4 3.9 3.53 7.64C19 16.65 12 21 12 21z" fill="currentColor"/></g>
+        <text x="182" y="898" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="20" font-weight="700" fill="#2B2140" text-anchor="middle">Es natural</text>
+        <text x="182" y="938" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5B5568" text-anchor="middle">No es una enfermedad.</text><text x="182" y="962" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5B5568" text-anchor="middle">Tu cuerpo está haciendo</text><text x="182" y="986" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5B5568" text-anchor="middle">lo que debe.</text>
+    </g>
+    <g>
+        <rect x="324" y="790" width="252" height="250" rx="24" fill="#FFFFFF" stroke="#E7DDF6" stroke-width="2"/>
+        <circle cx="450" cy="842" r="30" fill="#EDE8FF"/>
+        <g transform="translate(436.2,828.2) scale(1.15)" color="#6D4AFF"><path d="M12 2s6 7 6 11a6 6 0 11-12 0c0-4 6-11 6-11z" fill="currentColor"/></g>
+        <text x="450" y="898" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="20" font-weight="700" fill="#2B2140" text-anchor="middle">Se llama menarquia</text>
+        <text x="450" y="938" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5B5568" text-anchor="middle">Es el nombre de la</text><text x="450" y="962" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5B5568" text-anchor="middle">primera menstruación.</text><text x="450" y="986" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5B5568" text-anchor="middle">Una etapa nueva.</text>
+    </g>
+    <g>
+        <rect x="592" y="790" width="252" height="250" rx="24" fill="#FFFFFF" stroke="#E7DDF6" stroke-width="2"/>
+        <circle cx="718" cy="842" r="30" fill="#EDE8FF"/>
+        <g transform="translate(704.2,828.2) scale(1.15)" color="#6D4AFF"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+        <text x="718" y="898" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="20" font-weight="700" fill="#2B2140" text-anchor="middle">Cada cuerpo</text>
+        <text x="718" y="938" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5B5568" text-anchor="middle">tiene su propio ritmo.</text><text x="718" y="962" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5B5568" text-anchor="middle">No hay una edad</text><text x="718" y="986" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5B5568" text-anchor="middle">única para todas.</text>
+    </g>
+
+    <line x1="56" y1="1090" x2="844" y2="1090" stroke="#E7DDF6" stroke-width="2"/>
+    <text x="56" y="1132" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#6D4AFF" text-anchor="start">Mi Primera Menstruación</text>
+    <text x="844" y="1132" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5B5568" text-anchor="end">Cómic educativo · Página 1 de 4</text>
+</svg>

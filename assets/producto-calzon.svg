@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-labelledby="t d">
+<title id="t">Calzón menstrual</title>
+<desc id="d">Ilustración de un calzón menstrual reutilizable de color morado con cintura rosa.</desc>
+<rect width="400" height="300" fill="#F5F3FF"/>
+<circle cx="340" cy="52" r="62" fill="#EDE8FF" opacity="0.55"/>
+<circle cx="52" cy="260" r="46" fill="#EDE8FF" opacity="0.45"/>
+<ellipse cx="200" cy="258" rx="96" ry="13" fill="rgba(43,33,64,0.10)"/>
+
+    <path d="M112 92 H288 L280 140 Q292 158 284 172 Q268 206 236 216 H214 Q200 216 200 190 Q200 216 186 216 H164 Q132 206 116 172 Q108 158 120 140 Z"
+          fill="#6D4AFF" stroke="#4F2FE0" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="112" y="92" width="176" height="18" rx="9" fill="#E879A0"/>
+    <path d="M200 186v26" stroke="#E879A0" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="150" cy="132" r="5" fill="#FFFFFF" opacity="0.35"/>
+    <circle cx="250" cy="132" r="5" fill="#FFFFFF" opacity="0.35"/>
+
+</svg>

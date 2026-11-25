@@ -1,0 +1,17 @@
+# Dependencias y builds (el proyecto no usa ninguna)
+node_modules/
+dist/
+
+# Archivos temporales y de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Configuración de editores
+.vscode/
+.idea/
+
+# Archivos de QA / capturas temporales
+qa*.html
+*.png.tmp

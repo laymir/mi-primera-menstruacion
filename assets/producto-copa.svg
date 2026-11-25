@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-labelledby="t d">
+<title id="t">Copa menstrual</title>
+<desc id="d">Ilustración de una copa menstrual de silicona rosa con tallo.</desc>
+<rect width="400" height="300" fill="#FFF6FA"/>
+<circle cx="340" cy="52" r="62" fill="#FDE8F0" opacity="0.55"/>
+<circle cx="52" cy="260" r="46" fill="#FDE8F0" opacity="0.45"/>
+<ellipse cx="200" cy="258" rx="96" ry="13" fill="rgba(43,33,64,0.10)"/>
+
+    <path d="M150 112 h100 c0 62 -18 94 -50 94 s-50 -32 -50 -94 z" fill="#E879A0" stroke="#C9567E" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="190" y="198" width="20" height="26" rx="8" fill="#C9567E"/>
+    <ellipse cx="200" cy="112" rx="50" ry="12" fill="#F9BFD4" stroke="#C9567E" stroke-width="4"/>
+    <path d="M170 124v38" stroke="#F9BFD4" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="286" cy="96" r="7" fill="#F3A6C7"/>
+    <circle cx="300" cy="118" r="4" fill="#F3A6C7"/>
+
+</svg>
