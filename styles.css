@@ -1653,6 +1653,241 @@ section[id] { scroll-margin-top: calc(var(--navbar-height) + var(--trust-bar-hei
 
 
 /* ==============================
+   CENTRO DE REFERENCIA: HOSPITAL DE LA MUJER
+================================ */
+.hospital-referral-card {
+    margin-top: var(--s12);
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius-2xl);
+    padding: var(--s8);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.hospital-referral-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s6);
+    border-bottom: 1px solid var(--gray-200);
+    padding-bottom: var(--s6);
+    margin-bottom: var(--s6);
+    flex-wrap: wrap;
+}
+
+.hospital-tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--s2);
+}
+
+.hospital-name {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--gray-900);
+    margin-bottom: var(--s1);
+}
+
+.hospital-lead {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+    max-width: 60ch;
+    line-height: 1.55;
+}
+
+.hospital-header-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    padding: var(--s2) var(--s4);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--gray-700);
+    white-space: nowrap;
+}
+
+.hospital-badge-icon {
+    font-size: 1.25rem;
+}
+
+.hospital-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s8);
+}
+
+.hospital-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+}
+
+.hospital-col-header {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+}
+
+.hospital-col-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hospital-col-title {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.hospital-col-content {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    flex: 1;
+}
+
+.hospital-address strong {
+    color: var(--gray-900);
+    font-size: var(--text-base);
+}
+
+.hospital-reference {
+    color: var(--gray-500);
+    font-size: var(--text-xs);
+    display: block;
+    margin-top: 4px;
+}
+
+.hospital-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    transition: color var(--ease-fast);
+}
+
+.hospital-action-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.hospital-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+}
+
+.hospital-contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contact-meta-label {
+    font-size: var(--text-xs);
+    color: var(--gray-500);
+    font-weight: 500;
+}
+
+.contact-phone-link {
+    color: var(--gray-900);
+    font-weight: 700;
+    font-size: var(--text-base);
+    transition: color var(--ease-fast);
+}
+
+.contact-phone-link:hover {
+    color: var(--primary);
+}
+
+.contact-email-link {
+    color: var(--primary);
+    font-weight: 600;
+    word-break: break-all;
+    transition: color var(--ease-fast);
+}
+
+.contact-email-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.hospital-digital-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    margin-top: auto;
+}
+
+.hospital-digital-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s3);
+    padding: 10px 16px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    color: var(--gray-800);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition: all var(--ease);
+}
+
+.hospital-digital-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary-light);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.hospital-digital-fb:hover {
+    background: #E8F0FE;
+    border-color: #1877F2;
+    color: #1877F2;
+}
+
+.footer-hospital-title {
+    font-size: var(--text-sm);
+    color: var(--white);
+    margin-bottom: 2px;
+}
+
+.footer-hospital-addr {
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+    margin-bottom: var(--s3);
+}
+
+
+/* ==============================
    19. FAQ
 ================================ */
 .faq-layout { max-width: 760px; margin: 0 auto; }
@@ -1722,8 +1957,8 @@ section[id] { scroll-margin-top: calc(var(--navbar-height) + var(--trust-bar-hei
     margin: 0 auto;
     padding: 0 var(--s6) var(--s12);
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: var(--s10);
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: var(--s8);
 }
 
 .footer-logo-wrap {
@@ -1864,6 +2099,7 @@ section[id] { scroll-margin-top: calc(var(--navbar-height) + var(--trust-bar-hei
     .myths-grid { grid-template-columns: repeat(2, 1fr); }
     .comic-gallery { grid-template-columns: repeat(2, 1fr); }
     .signs-grid { grid-template-columns: repeat(3, 1fr); }
+    .hospital-grid { grid-template-columns: 1fr; gap: var(--s6); }
     .nav-links { display: none; }
     .hamburger { display: flex; }
     .mobile-menu { display: flex; }
@@ -1891,6 +2127,8 @@ section[id] { scroll-margin-top: calc(var(--navbar-height) + var(--trust-bar-hei
     .products-pro-grid { grid-template-columns: repeat(2, 1fr); }
     .myths-grid { grid-template-columns: 1fr; }
     .footer-container { grid-template-columns: 1fr; }
+    .hospital-referral-header { flex-direction: column; align-items: flex-start; }
+    .hospital-header-badge { align-self: flex-start; }
     .stats-grid { gap: var(--s6); }
     .stat-divider { display: none; }
     .trust-bar { font-size: 11px; }
@@ -1917,6 +2155,8 @@ section[id] { scroll-margin-top: calc(var(--navbar-height) + var(--trust-bar-hei
     .myths-grid { grid-template-columns: 1fr; }
     .kit-box { flex-direction: column; }
     .kit-box-left { flex-direction: column; text-align: center; }
+    .hospital-referral-card { padding: var(--s5); }
+    .hospital-name { font-size: var(--text-xl); }
     .footer-container { grid-template-columns: 1fr; }
     .video-meta { flex-direction: column; }
     .myth-card { min-height: 200px; }

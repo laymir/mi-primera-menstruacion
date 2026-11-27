@@ -79,8 +79,8 @@ mi-primera-menstruacion/
 | `#normal` | Qué puede ser normal y cuándo consultar |
 | `#mitos` | Tarjetas interactivas mito / realidad |
 | `#comic` | Cómic educativo de 4 páginas con visor |
-| `#video` | Video educativo (opcional) |
-| `#pedir-ayuda` | Señales de alarma y apoyo |
+| `#video` | Video educativo ilustrado de YouTube |
+| `#pedir-ayuda` | Señales de alarma, apoyo y Hospital de la Mujer (La Paz) |
 | `#faq` | Preguntas frecuentes en acordeón |
 
 ---
@@ -103,22 +103,24 @@ Para reemplazar la imagen de portada o las fotos de sección, sustituye `assets/
 
 ---
 
-## ¿Cómo activar el video de YouTube?
+## ¿Cómo cambiar el video de YouTube?
 
-El sitio incluye un espacio preparado con un aviso de "video en preparación". Para activarlo:
+El sitio viene por defecto con un video educativo ilustrado verificado:
+- **Título:** *El ciclo menstrual explicado: las 4 fases y las hormonas* (Sprouts Español)
+- **ID configurado:** `dTZfGPnN6UM`
+
+Si quieres cambiarlo por otro video:
 
 1. Abre el video en YouTube y copia el **ID** (lo que aparece después de `?v=`).
    - Ejemplo: en `https://www.youtube.com/watch?v=abc123XYZ`, el ID es `abc123XYZ`.
 2. Abre `index.html` y busca `id="video-container"`.
-3. Escribe el ID en `data-video-id`:
+3. Actualiza el `src` del `<iframe>` o el atributo `data-video-id`:
 
 ```html
-<div class="video-container" id="video-container" data-video-id="abc123XYZ">
+<iframe src="https://www.youtube-nocookie.com/embed/abc123XYZ" ...>
 ```
 
-4. Guarda y recarga. El reproductor se inserta automáticamente con `youtube-nocookie.com`.
-
-Si dejas `data-video-id=""`, se mantiene el aviso y el enlace a recursos recomendados.
+4. Guarda y recarga el navegador. El reproductor se adaptará automáticamente a cualquier pantalla.
 
 ---
 

@@ -358,6 +358,9 @@ function initVideoEmbed() {
     const container = document.getElementById('video-container');
     if (!container) return;
 
+    // Si ya existe un iframe cargado en el HTML, respetarlo
+    if (container.querySelector('iframe')) return;
+
     const videoId = (container.dataset.videoId || '').trim();
     if (!videoId) return; // Se mantiene el aviso de "video en preparación"
 
