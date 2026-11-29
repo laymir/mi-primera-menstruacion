@@ -242,6 +242,16 @@ function initComicModal() {
         });
     });
 
+    // Escuchar clics en imágenes ampliables (infografía del ciclo, cuidados, ayuda)
+    document.querySelectorAll('.zoomable-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const img = btn.querySelector('img');
+            if (!img) return;
+            const caption = btn.dataset.caption || img.alt || '';
+            openModal(img.src, img.alt, caption);
+        });
+    });
+
     // Cerrar con botón X
     closeBtn.addEventListener('click', closeModal);
 
