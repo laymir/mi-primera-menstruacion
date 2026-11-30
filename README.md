@@ -226,6 +226,18 @@ No requiere `npm`, build ni variables de entorno. El plan gratuito es suficiente
 
 ---
 
+## ¿Cómo ver cuántas personas visitan el sitio?
+
+El sitio usa **GoatCounter** para contar visitas de forma simple y privada: sin cookies, sin datos personales y sin banner de cookies.
+
+- **Panel de estadísticas:** [miprimera-menstruacion.goatcounter.com](https://miprimera-menstruacion.goatcounter.com)
+- El código está en `index.html`, antes de `script.js`.
+- No cuenta visitas desde `localhost`, así que al probar en tu computadora no aparecerán registros: es normal.
+- Los datos empiezan a contar desde la fecha de instalación (no hay histórico anterior).
+- Si usas un bloqueador de anuncios, GoatCounter puede no registrar tu propia visita.
+
+---
+
 ## Tecnologías
 
 - **HTML5** semántico y accesible.
