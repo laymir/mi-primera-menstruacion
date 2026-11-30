@@ -184,7 +184,8 @@ function initComicModal() {
         document.getElementById('main-content'),
         document.getElementById('navbar'),
         document.querySelector('.trust-bar'),
-        document.querySelector('.footer')
+        document.querySelector('.footer'),
+        document.getElementById('chat-assistant')
     ].filter(Boolean);
 
     let lastFocused = null;
@@ -386,6 +387,410 @@ function initVideoEmbed() {
 
 
 // ==============================
+// 11. ASISTENTE VIRTUAL (BOT GUIADO POR REGLAS)
+// ==============================
+// Responde con contenido curado del sitio. No usa internet,
+// no envía datos y no guarda la conversación.
+function initChatAssistant() {
+    const root     = document.getElementById('chat-assistant');
+    const launcher = document.getElementById('chat-launcher');
+    const panel    = document.getElementById('chat-panel');
+    const closeBtn = document.getElementById('chat-close');
+    const messages = document.getElementById('chat-messages');
+    const quick    = document.getElementById('chat-quick');
+    const form     = document.getElementById('chat-form');
+    const input    = document.getElementById('chat-input');
+
+    if (!root || !launcher || !panel || !messages || !quick) return;
+
+    // Base de conocimiento: cada tema tiene palabras clave, respuesta y temas relacionados.
+    const TOPICS = {
+        'que-es': {
+            label: '¿Qué es la menarquia?',
+            keywords: ['menarquia', 'primera regla', 'primera menstruacion', 'que es la regla', 'que es menstruar', 'que me esta pasando'],
+            answer: 'La menarquia es el nombre de tu primera menstruación. Es una señal de que el cuerpo está madurando y entra en la pubertad: es un proceso natural, no una enfermedad.',
+            link: { href: '#que-es', text: 'Leer más en «¿Qué es?»' },
+            next: ['cuando', 'duracion', 'dolor']
+        },
+        'cuando': {
+            label: '¿A qué edad llega?',
+            keywords: ['cuando llega', 'a que edad', 'que edad', 'edad tengo', 'cuando me viene', 'cuando viene'],
+            answer: 'La primera menstruación suele llegar entre los 9 y los 16 años. No hay una edad exacta ni una fecha igual para todas: cada cuerpo sigue su propio ritmo.',
+            link: { href: '#cuando-llega', text: 'Ver «¿Cuándo llega?»' },
+            next: ['que-es', 'duracion', 'irregular']
+        },
+        'duracion': {
+            label: '¿Cuánto dura?',
+            keywords: ['cuanto dura', 'cuantos dias', 'dias dura', 'dura la regla', 'cuanto tiempo'],
+            answer: 'Una menstruación suele durar entre 3 y 7 días. El ciclo completo, de una regla a la siguiente, suele ser de unos 28 días, aunque es normal que varíe.',
+            link: { href: '#normal', text: 'Ver qué es normal' },
+            next: ['dolor', 'irregular', 'productos']
+        },
+        'dolor': {
+            label: 'Me duele',
+            keywords: ['duele', 'dolor', 'colico', 'colicos', 'calambres', 'retorcijones'],
+            answer: 'Los cólicos son frecuentes y suelen mejorar con calor en la zona, descanso e hidratación. Si el dolor es muy intenso, no cede o te impide tus actividades, habla con un adulto y busca atención médica.',
+            link: { href: '#pedir-ayuda', text: 'Ver señales de alarma' },
+            next: ['alarma', 'higiene', 'deporte']
+        },
+        'manche': {
+            label: 'Me manché en el colegio',
+            keywords: ['manche', 'mancho', 'mancha', 'sangre en la ropa', 'sangre en el pantalon', 'en el colegio', 'en la escuela'],
+            answer: 'No pasa nada: le puede pasar a cualquiera. Ve al baño, usa una toalla o papel de forma provisional y pide ayuda en la enfermería o a un adulto de confianza. Llevar un kit en la mochila te da tranquilidad.',
+            link: { href: '#preparate', text: 'Ver cómo preparar tu kit' },
+            next: ['productos', 'ayuda', 'higiene']
+        },
+        'productos': {
+            label: '¿Qué producto uso?',
+            keywords: ['producto', 'productos', 'toalla', 'toallas', 'compresa', 'que uso', 'que debo usar'],
+            answer: 'Puedes usar toalla desechable, toalla de tela, calzón menstrual o copa. No hay una opción correcta para todas: elige la que te resulte cómoda y cámbiala cada 4-8 horas.',
+            link: { href: '#productos', text: 'Ver todos los productos' },
+            next: ['higiene', 'tampon', 'dolor']
+        },
+        'tampon': {
+            label: '¿Puedo usar tampón?',
+            keywords: ['tampon', 'tampones', 'copa menstrual', 'copa'],
+            answer: 'Sí, puedes usar tampón o copa si te sientes cómoda. El tampón debe cambiarse cada 4-8 horas. Si de repente tienes fiebre alta con sarpullido mientras lo usas, retíralo y busca atención médica.',
+            link: { href: '#productos', text: 'Ver productos' },
+            next: ['productos', 'higiene', 'deporte']
+        },
+        'higiene': {
+            label: 'Higiene y baño',
+            keywords: ['higiene', 'banar', 'ducha', 'ducharme', 'olor', 'limpieza', 'lavar'],
+            answer: 'Puedes bañarte con normalidad. Lava la zona genital con agua y jabón neutro, sin duchas vaginales ni perfumes. Lávate las manos antes y después de cambiar el producto.',
+            link: { href: '#cuidados', text: 'Ver hábitos de cuidado' },
+            next: ['productos', 'deporte', 'flujo']
+        },
+        'deporte': {
+            label: '¿Puedo hacer deporte?',
+            keywords: ['deporte', 'educacion fisica', 'gimnasia', 'nadar', 'piscina', 'ejercicio', 'correr'],
+            answer: 'Sí, puedes hacer deporte, educación física y natación. Menstruar no te lo impide y el movimiento puede incluso aliviar los cólicos. Escucha tu cuerpo y descansa si lo necesitas.',
+            link: { href: '#mitos', text: 'Ver mitos y realidades' },
+            next: ['dolor', 'higiene', 'productos']
+        },
+        'irregular': {
+            label: 'Ciclo irregular',
+            keywords: ['irregular', 'retraso', 'no me viene', 'se me atraso', 'ciclo', 'descontrolado'],
+            answer: 'Al principio es normal que el ciclo sea irregular: el cuerpo necesita tiempo para regularizarse y pueden pasar meses entre una regla y otra. Si ya tenías ciclos regulares y llevas varios meses sin menstruar, consulta con un profesional.',
+            link: { href: '#normal', text: 'Ver qué es normal' },
+            next: ['alarma', 'cuando', 'flujo']
+        },
+        'flujo': {
+            label: 'Flujo y coágulos',
+            keywords: ['flujo', 'coagulo', 'coagulos', 'color de la sangre', 'olor fuerte'],
+            answer: 'El flujo vaginal claro o blanquecino es normal, y durante la regla puede haber coágulos pequeños. Consulta si tiene mal olor fuerte, picazón, color inusual o si los coágulos son muy grandes.',
+            link: { href: '#normal', text: 'Ver qué es normal' },
+            next: ['higiene', 'alarma', 'ayuda']
+        },
+        'ayuda': {
+            label: '¿A quién le cuento?',
+            keywords: ['pedir ayuda', 'a quien le digo', 'verguenza', 'contarle', 'le digo a mi mama', 'hablar con'],
+            answer: 'Puedes hablar con mamá, papá, una abuela, una tía, una hermana, la enfermera escolar, una maestra o cualquier adulto de confianza. Pedir ayuda no es exagerar: es cuidarte.',
+            link: { href: '#pedir-ayuda', text: 'Ver opciones de apoyo' },
+            next: ['alarma', 'hospital', 'manche']
+        },
+        'alarma': {
+            label: 'Señales de alarma',
+            keywords: ['alarma', 'cuando ir al medico', 'cuando consultar', 'es grave', 'emergencia', 'urgente'],
+            answer: 'Busca atención médica si tienes dolor muy intenso que no cede, sangrado que empapa un producto cada hora, ausencia prolongada de la regla o síntomas que afectan tu sueño, escuela o día a día. También si algo te genera miedo o ansiedad.',
+            link: { href: '#pedir-ayuda', text: 'Ver cuándo pedir ayuda' },
+            next: ['hospital', 'ayuda', 'dolor']
+        },
+        'hospital': {
+            label: 'Hospital de la Mujer',
+            keywords: ['hospital', 'donde atienden', 'centro de salud', 'medico', 'doctor', 'ginecologo'],
+            answer: 'El Hospital de la Mujer, en La Paz, es un centro de referencia. Dirección: Av. Saavedra N.º 2273, Miraflores. Teléfonos: +591 2 2400096 y +591 2 2221250.',
+            link: { href: '#pedir-ayuda', text: 'Ver datos de contacto' },
+            next: ['alarma', 'ayuda']
+        },
+        'embarazo': {
+            label: 'Retraso o embarazo',
+            keywords: ['embarazo', 'embarazada', 'prueba de embarazo', 'quede embarazada'],
+            answer: 'La menstruación se detiene durante el embarazo. Si tuviste relaciones sexuales y hay retraso o dudas, lo mejor es hacer una prueba o acudir a un centro de salud: puedes hacerlo con confianza y sin juicios.',
+            link: { href: '#pedir-ayuda', text: 'Ver centros de ayuda' },
+            next: ['alarma', 'ayuda']
+        },
+        'anticonceptivos': {
+            label: 'Anticonceptivos',
+            keywords: ['anticonceptivo', 'anticonceptivos', 'pastillas', 'pastilla', 'metodo anticonceptivo'],
+            answer: 'No puedo recomendarte anticonceptivos: eso debe evaluarlo un profesional de salud contigo. En un centro de salud pueden orientarte de forma confidencial.',
+            link: { href: '#pedir-ayuda', text: 'Ver centros de ayuda' },
+            next: ['alarma', 'ayuda', 'hospital']
+        },
+        'crisis': {
+            label: 'Necesito ayuda urgente',
+            hidden: true,
+            keywords: [],
+            answer: 'Lo que sientes es importante y merece apoyo. Si estás pensando en hacerte daño, habla ahora con un adulto de confianza o acude al servicio de emergencia más cercano; también puedes pedir ayuda en un centro de salud. No estás sola.',
+            link: { href: '#pedir-ayuda', text: 'Ver opciones de apoyo' },
+            next: ['ayuda', 'hospital']
+        },
+        'abuso': {
+            label: 'Alguien me está haciendo daño',
+            hidden: true,
+            keywords: [],
+            answer: 'Si alguien te está haciendo daño o te sientes en peligro, no es tu culpa. Cuéntaselo a un adulto de confianza y busca ayuda profesional o el servicio de emergencia más cercano. No tienes que enfrentarlo sola.',
+            link: { href: '#pedir-ayuda', text: 'Ver opciones de apoyo' },
+            next: ['ayuda', 'hospital']
+        },
+        'gracias': {
+            label: 'Gracias',
+            hidden: true,
+            keywords: ['gracias', 'muchas gracias', 'grax'],
+            answer: '¡De nada! Si te surge otra duda, aquí estaré. Y recuerda: ante cualquier preocupación, hablar con un adulto de confianza o con un profesional de salud siempre es una buena idea.',
+            next: ['que-es', 'dolor', 'ayuda']
+        },
+        'saludo': {
+            label: 'Hola',
+            hidden: true,
+            keywords: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'hey'],
+            answer: '¡Hola! Soy el asistente de esta guía. Te respondo con la información del sitio y no guardo tus datos. ¿Sobre qué te gustaría saber?',
+            next: ['que-es', 'dolor', 'productos', 'ayuda']
+        }
+    };
+
+    const CRISIS_PATTERNS = ['suicid', 'matarme', 'quitarme la vida', 'no quiero vivir', 'autolesion', 'cortarme', 'hacerme dano'];
+    const ABUSE_PATTERNS = ['abuso sexual', 'violacion', 'violaron', 'me violo', 'me toco sin', 'me toca sin', 'me obligo', 'acoso sexual', 'me acosa'];
+
+    let isOpen = false;
+    let started = false;
+    let queue = Promise.resolve();
+    let typingEl = null;
+
+    function normalize(text) {
+        return String(text)
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function findTopic(raw) {
+        const text = normalize(raw);
+        let best = null;
+        let bestScore = 0;
+
+        Object.keys(TOPICS).forEach(id => {
+            let score = 0;
+            TOPICS[id].keywords.forEach(keyword => {
+                const k = normalize(keyword);
+                if (k.length > 2 && text.includes(k)) score += 1 + (k.length / 40);
+            });
+            if (score > bestScore) {
+                bestScore = score;
+                best = id;
+            }
+        });
+
+        return best;
+    }
+
+    function detectSafety(raw) {
+        const text = normalize(raw);
+        if (CRISIS_PATTERNS.some(p => text.includes(p))) return 'crisis';
+        if (ABUSE_PATTERNS.some(p => text.includes(p))) return 'abuso';
+        return null;
+    }
+
+    function scrollToEnd() {
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addMessage(role, text, options) {
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-msg chat-msg-' + role;
+
+        const paragraph = document.createElement('p');
+        paragraph.className = 'chat-msg-text';
+        paragraph.textContent = text;
+        bubble.appendChild(paragraph);
+
+        if (options && options.link) {
+            const link = document.createElement('a');
+            link.className = 'chat-msg-link';
+            link.href = options.link.href;
+            link.textContent = options.link.text;
+            bubble.appendChild(link);
+        }
+
+        messages.appendChild(bubble);
+        scrollToEnd();
+    }
+
+    function showTyping() {
+        typingEl = document.createElement('div');
+        typingEl.className = 'chat-msg chat-msg-bot chat-typing';
+        typingEl.setAttribute('aria-hidden', 'true');
+        typingEl.innerHTML = '<span></span><span></span><span></span>';
+        messages.appendChild(typingEl);
+        scrollToEnd();
+    }
+
+    function hideTyping() {
+        if (typingEl) {
+            typingEl.remove();
+            typingEl = null;
+        }
+    }
+
+    function renderChips(ids, includeAll) {
+        quick.replaceChildren();
+
+        (ids || []).forEach(id => {
+            const topic = TOPICS[id];
+            if (!topic) return;
+
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'chat-chip';
+            chip.textContent = topic.label;
+            chip.addEventListener('click', () => sendQuestion(topic.label, id));
+            quick.appendChild(chip);
+        });
+
+        if (includeAll !== false) {
+            const all = document.createElement('button');
+            all.type = 'button';
+            all.className = 'chat-chip chat-chip-all';
+            all.textContent = 'Ver todos los temas';
+            all.addEventListener('click', showAllTopics);
+            quick.appendChild(all);
+        }
+    }
+
+    function showAllTopics() {
+        addMessage('bot', 'Estos son los temas que puedo responder. Toca uno o escribe tu pregunta:');
+
+        const list = document.createElement('div');
+        list.className = 'chat-topics';
+
+        Object.keys(TOPICS)
+            .filter(id => !TOPICS[id].hidden)
+            .forEach(id => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'chat-chip';
+                chip.textContent = TOPICS[id].label;
+                chip.addEventListener('click', () => sendQuestion(TOPICS[id].label, id));
+                list.appendChild(chip);
+            });
+
+        messages.appendChild(list);
+
+        // Mostrar la lista desde el inicio, sin ocultar los primeros temas.
+        const listTop = list.getBoundingClientRect().top - messages.getBoundingClientRect().top + messages.scrollTop;
+        messages.scrollTop = Math.max(0, listTop - 8);
+
+        renderChips(['que-es', 'dolor', 'productos', 'alarma']);
+    }
+
+    function answerTopic(id) {
+        const topic = TOPICS[id];
+        addMessage('bot', topic.answer, { link: topic.link });
+        renderChips(topic.next);
+    }
+
+    function answerFallback() {
+        addMessage(
+            'bot',
+            'No tengo una respuesta preparada para eso. Puedo ayudarte con la primera regla, dolor, productos, higiene, escuela, deporte o cuándo pedir ayuda. También puedes revisar las preguntas frecuentes o descargar la guía.',
+            { link: { href: '#faq', text: 'Ver preguntas frecuentes' } }
+        );
+        renderChips(['que-es', 'dolor', 'productos', 'alarma']);
+    }
+
+    function respondWith(id) {
+        return new Promise(resolve => {
+            showTyping();
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            setTimeout(() => {
+                hideTyping();
+                if (TOPICS[id]) answerTopic(id);
+                else answerFallback();
+                resolve();
+            }, reduceMotion ? 120 : 520);
+        });
+    }
+
+    function sendQuestion(text, forcedId) {
+        addMessage('user', text);
+
+        const safeId = forcedId ? null : detectSafety(text);
+        const topicId = safeId || forcedId || findTopic(text);
+
+        queue = queue.then(() => respondWith(topicId));
+    }
+
+    function startConversation() {
+        if (started) return;
+        started = true;
+        addMessage('bot', '¡Hola! Soy el asistente de esta guía. Te respondo con la información del sitio, sin guardar tus datos. ¿Sobre qué quieres saber?');
+        renderChips(['que-es', 'dolor', 'manche', 'productos']);
+    }
+
+    function openChat() {
+        if (isOpen) return;
+        isOpen = true;
+        panel.inert = false;
+        panel.setAttribute('aria-hidden', 'false');
+        panel.classList.add('is-open');
+        launcher.setAttribute('aria-expanded', 'true');
+        startConversation();
+        if (input) setTimeout(() => input.focus({ preventScroll: true }), 80);
+    }
+
+    function closeChat() {
+        if (!isOpen) return;
+        isOpen = false;
+        panel.classList.remove('is-open');
+        panel.setAttribute('aria-hidden', 'true');
+        panel.inert = true;
+        launcher.setAttribute('aria-expanded', 'false');
+        launcher.focus({ preventScroll: true });
+    }
+
+    launcher.addEventListener('click', () => {
+        if (isOpen) closeChat();
+        else openChat();
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeChat);
+
+    if (form && input) {
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            const value = input.value.trim();
+            if (!value) return;
+            input.value = '';
+            sendQuestion(value);
+        });
+    }
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isOpen) closeChat();
+    });
+
+    document.addEventListener('click', event => {
+        if (!isOpen) return;
+
+        // Si el clic nació dentro del widget, no cerrar. Se comprueba también
+        // el caso de botones que se reemplazan al hacer clic (quedan desconectados).
+        const target = event.target;
+        if (root.contains(target) || !target.isConnected) return;
+
+        closeChat();
+    });
+
+    messages.addEventListener('click', event => {
+        const link = event.target.closest ? event.target.closest('a[href^="#"]') : null;
+        if (link) closeChat();
+    });
+}
+
+
+// ==============================
 // INICIALIZACIÓN DE TODO
 // ==============================
 document.addEventListener('DOMContentLoaded', () => {
@@ -399,4 +804,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initCurrentYear();       // Año en el footer
     initSmoothScroll();      // Scroll suave
     initVideoEmbed();        // Video de YouTube si hay ID configurado
+    initChatAssistant();     // Asistente de dudas
 });

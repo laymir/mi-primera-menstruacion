@@ -172,6 +172,29 @@ Las fuentes se cargan desde Google Fonts en `index.html`. Si quieres funcionar 1
 
 ---
 
+## ¿Cómo cambiar las respuestas del asistente?
+
+El botón flotante **«¿Tienes dudas?»** abre un asistente que responde **solo con contenido del sitio**. No usa internet, no envía datos y no guarda la conversación.
+
+Toda su información está en `script.js`, dentro de `initChatAssistant()`, en el objeto `TOPICS`. Cada tema tiene esta forma:
+
+```js
+'que-es': {
+    label: '¿Qué es la menarquia?',              // texto del botón sugerido
+    keywords: ['menarquia', 'primera regla'],    // palabras que activan la respuesta
+    answer: 'La menarquia es el nombre de...',   // respuesta que verá la persona
+    link: { href: '#que-es', text: 'Leer más' }, // enlace interno opcional
+    next: ['cuando', 'duracion']                 // temas sugeridos después
+}
+```
+
+- Para **agregar un tema**, copia un bloque, cambia la clave (`'mi-tema'`) y añádelo a `next` de los temas relacionados.
+- Si un tema no debe aparecer en «Ver todos los temas», agrega `hidden: true`.
+- Los mensajes sobre **crisis o abuso** están en `TOPICS.crisis` y `TOPICS.abuso`, y se activan con las listas `CRISIS_PATTERNS` y `ABUSE_PATTERNS`.
+- Mantén las respuestas breves, sin diagnósticos y con la recomendación de consultar a un profesional cuando corresponda.
+
+---
+
 ## Accesibilidad
 
 El sitio incluye:
@@ -182,6 +205,7 @@ El sitio incluye:
 - Lightbox con **foco atrapado**, cierre con `Escape` y retorno del foco al botón que lo abrió.
 - Tarjetas de mitos operables con teclado (Enter y Espacio).
 - Textos alternativos descriptivos e ilustraciones decorativas sin ruido para lectores de pantalla.
+- Asistente de dudas con `aria-expanded`, anuncios `aria-live`, cierre con `Escape` y foco devuelto al botón flotante.
 - Respeto a `prefers-reduced-motion`.
 - Contraste de texto revisado y foco visible en todos los controles.
 
@@ -208,7 +232,8 @@ No requiere `npm`, build ni variables de entorno. El plan gratuito es suficiente
 - **CSS3** con variables, Grid, Flexbox, animaciones y `prefers-reduced-motion`.
 - **JavaScript vanilla**, sin frameworks ni dependencias.
 - **Google Fonts**: Inter + Merriweather.
-- **SVG** para el cómic, los productos y el favicon.
+- **WebP** optimizado para el cómic, **SVG** para los productos y el favicon.
+- **Asistente de dudas** por reglas en JavaScript, sin backend ni servicios externos.
 
 ---
 
