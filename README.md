@@ -49,10 +49,10 @@ mi-primera-menstruacion/
     ├── cuidados.jpg              ← Foto de la sección "Cuidados"
     ├── pedir-ayuda.jpg           ← Foto de la sección "Pedir ayuda"
     │
-    ├── comic-1.svg               ← Cómic: página 1 (900 × 1200)
-    ├── comic-2.svg               ← Cómic: página 2
-    ├── comic-3.svg               ← Cómic: página 3
-    ├── comic-4.svg               ← Cómic: página 4
+    ├── comic-1.webp              ← Cómic: página 1 (900 × 1200, ~110 KB)
+    ├── comic-2.webp              ← Cómic: página 2 (900 × 1200)
+    ├── comic-3.webp              ← Cómic: página 3 (900 × 1200)
+    ├── comic-4.webp              ← Cómic: página 4 (900 × 1200)
     │
     ├── producto-toalla.svg       ← Ilustración: toalla desechable
     ├── producto-toalla-tela.svg  ← Ilustración: toalla de tela
@@ -87,16 +87,16 @@ mi-primera-menstruacion/
 
 ## ¿Cómo cambiar el cómic?
 
-Las 4 páginas están en **`assets/comic-1.svg` … `comic-4.svg`**, con proporción **3:4** (900 × 1200 px).
+Las 4 páginas están en **`assets/comic-1.webp` … `comic-4.webp`**, con proporción **3:4** (900 × 1200 px, formato WebP optimizado).
 
 - Para reemplazar una página, sustituye el archivo manteniendo el nombre, o cambia el `src` en `index.html`:
 
 ```html
-<img src="assets/comic-1.svg" alt="Descripción de la página 1" ...>
+<img src="assets/comic-1.webp" alt="Descripción de la página 1" ...>
 ```
 
 - Se recomienda mantener la proporción 3:4 para que no se recorte en la galería.
-- Si usas JPG o PNG, cambia también la extensión en el `src`.
+- Si usas JPG, PNG o SVG, cambia también la extensión en el `src`.
 - Si una imagen no carga, la tarjeta muestra un aviso de "Imagen no disponible" y el botón se desactiva automáticamente.
 
 Para reemplazar la imagen de portada o las fotos de sección, sustituye `assets/hero.jpg`, `assets/que-es.jpg`, `assets/cuidados.jpg` o `assets/pedir-ayuda.jpg`.
